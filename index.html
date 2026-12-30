@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>午夜回廊 · 网页恐怖游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="bars">
+      <div class="bar-row"><span>手电</span><div class="bar"><div id="battery-fill"></div></div></div>
+      <div class="bar-row"><span>体力</span><div class="bar"><div id="stamina-fill"></div></div></div>
+    </div>
+    <div class="objectives">
+      <div id="obj-fuse">保险丝 <b id="fuse-count">0</b> / 3</div>
+      <div>日记 <b id="note-count">0</b> / 6</div>
+    </div>
+  </div>
+  <div id="subtitle"></div>
+  <div id="hint"></div>
+
+  <div id="menu" class="overlay">
+    <div class="title">午夜回廊</div>
+    <div class="title-en">MIDNIGHT CORRIDOR</div>
+    <div class="story">
+      你在一栋废弃老宅的地板上醒来，手里只有一支快没电的手电筒。<br>
+      大门的电磁锁断了电，保险丝被人藏进了各个房间。<br>
+      而黑暗里，有什么东西正在<span style="color:#8b0000">慢慢醒来</span>。
+    </div>
+    <div class="controls">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</div>
+      <div><kbd>鼠标</kbd> 照明方向</div>
+      <div><kbd>Shift</kbd> 奔跑（会发出声响）</div>
+      <div><kbd>F</kbd> 开关手电</div>
+      <div><kbd>E</kbd> 拾取 / 阅读 / 躲藏</div>
+      <div><kbd>Esc</kbd> 暂停</div>
+    </div>
+    <button id="start-btn">进入老宅</button>
+    <div class="warn">建议佩戴耳机 · 使用电脑键鼠游玩 · 含惊吓画面与音效</div>
+  </div>
+
+  <div id="note-overlay" class="overlay hidden">
+    <div class="paper">
+      <div id="note-text"></div>
+      <div class="paper-hint">按 E 或点击任意处关闭</div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <h2>暂停</h2>
+    <button id="resume-btn">继续</button>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <h1 id="end-title"></h1>
+    <p id="end-text"></p>
+    <button id="restart-btn">再来一次</button>
+  </div>
+
+  <script src="js/map.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
